@@ -1,5 +1,7 @@
 # Migration of services
 
+This wiki documents steps required to migrate a number of the NBN/ALS services.
+
 ## Image service
 
 ### Deployment of image service
