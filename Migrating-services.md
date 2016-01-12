@@ -30,7 +30,9 @@ sudo tar zcvf images.tgz /data/images/elasticsearch /data/images/store
 
 This tar should be copied to the new machine and extracted.
 
-```sudo tar zxvf images.tgz -C /```
+```
+sudo tar zxvf images.tgz -C /
+```
 
 Change ownership
 
