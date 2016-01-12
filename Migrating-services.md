@@ -11,16 +11,22 @@ ansible-playbook --private-key ~/.ssh/NBN -vvvv -u ubuntu -s -i dev/ansible-inve
 ### Migration of the image database & file system
 
 To backup the source image database, use the command:
-```sudo pg_dump -U images images -W -h localhost -f /data/images.sql```
+```
+sudo pg_dump -U images images -W -h localhost -f /data/images.sql
+```
 
 To restore the database:
-```psql -W -U images -d images -h localhost -f images.sql```
+```
+psql -W -U images -d images -h localhost -f images.sql
+```
 
 ### Migration of images
 
 Image files and derivatives are stored on the filesystem. To migrate these data:
 
-```sudo tar zcvf images.tgz /data/images/elasticsearch /data/images/store```
+```
+sudo tar zcvf images.tgz /data/images/elasticsearch /data/images/store
+```
 
 This tar should be copied to the new machine and extracted.
 
@@ -28,4 +34,6 @@ This tar should be copied to the new machine and extracted.
 
 Change ownership
 
-```sudo chown -R tomcat7:tomcat7 /data/images```
+```
+sudo chown -R tomcat7:tomcat7 /data/images
+```
