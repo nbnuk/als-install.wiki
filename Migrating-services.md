@@ -25,4 +25,5 @@ This tar should be copied to the new machine and extracted.
 
 `sudo tar zxvf images.tgz -C /`
 
-
+Change ownership
+`sudo chown -R tomcat7:tomcat7 /data/images`
