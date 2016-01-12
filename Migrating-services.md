@@ -19,10 +19,10 @@ To restore the database:
 
 Image files and derivatives are stored on the filesystem. To migrate these data:
 
-`sudo tar zcvf /data/images.tgz /data/images/elasticsearch /data/images/store`
+`sudo tar zcvf images.tgz /data/images/elasticsearch /data/images/store`
 
 This tar should be copied to the new machine and extracted.
 
-`sudo tar zcvf /data/images.tgz`
+`sudo tar zxvf images.tgz -C /`
 
 
