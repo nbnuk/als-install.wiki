@@ -39,3 +39,33 @@ Change ownership
 ```
 sudo chown -R tomcat7:tomcat7 /data/images
 ```
+
+## Occurrence database backend
+
+
+### Deployment of backend database and processing
+
+This is installed using the biocache-backend.yml playbook. Note: the /etc/hosts file on the target machine will need an entry for its new DNS name prior to running this script like so:
+
+```
+127.0.0.1      occurrence-db.als.scot    
+```
+To install backend run the following:
+
+```
+ansible-playbook --private-key ~/.ssh/NBN -vvvv -u ubuntu -s -i dev/ansible-inventories/als/occurrence-db.als.scot dev/ala-install/ansible/biocache-backend.yml
+```
+
+### Data migration
+
+#### Occurrence DB
+
+Create a snapshot of the cassandra database, copy to new server
+```
+sudo nodetool snapshot occ -t occ-migration-20160113
+sudo tar zcvf /data/occ-migration-20160113.tgz /data/cassandra/data/occ/*/snapshots/occ-migration-20160113
+
+```
+
+
+
