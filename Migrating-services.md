@@ -60,14 +60,14 @@ ansible-playbook --private-key ~/.ssh/NBN -vvvv -u ubuntu -s -i dev/ansible-inve
 
 #### Occurrence DB
 
-Create a snapshot of the cassandra database, copy to new server.
+* Create a snapshot of the cassandra database, copy to new server.
 ```
 sudo nodetool snapshot occ -t occ-migration-20160113
 sudo tar zcvf /data/occ-migration-20160113.tgz /data/cassandra/data/occ/*/snapshots/occ-migration-20160113
 
 ```
 
-Extract the copy on the new machine.
+* Extract the copy on the new machine.
 ```
 sudo tar zxvf occ-migration-20160113.tgz -C /
 ```
