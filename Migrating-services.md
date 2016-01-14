@@ -117,3 +117,20 @@ service cassandra restart
 ```
 sudo nodetool repair occ attr  dellog  distribution_outliers  duplicates  loc  occ  occ_duplicates  occ_outliers  outliers  qa  qid  queryassert  taxon  upload
 ```
+
+
+## Migrate Jenkins
+
+On the old machine:
+
+```
+tar zcvf /data/backup/jenkins.tgz /var/lib/jenkins/*
+```
+
+Copy this to the new machine and extract
+
+```
+sudo tar zxvf jenkins.tgz -C /
+sudo chown -R jenkins:jenkins /var/lib/jenkins/
+```
+
