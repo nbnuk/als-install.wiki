@@ -60,12 +60,59 @@ ansible-playbook --private-key ~/.ssh/NBN -vvvv -u ubuntu -s -i dev/ansible-inve
 
 #### Occurrence DB
 
-Create a snapshot of the cassandra database, copy to new server
+Create a snapshot of the cassandra database, copy to new server.
 ```
 sudo nodetool snapshot occ -t occ-migration-20160113
 sudo tar zcvf /data/occ-migration-20160113.tgz /data/cassandra/data/occ/*/snapshots/occ-migration-20160113
 
 ```
 
+Extract the copy on the new machine.
+```
+sudo tar zxvf occ-migration-20160113.tgz -C /
+```
 
+To use this snapshot on the new machine follow these instructions:
 
+1. Shut down the cassandra:
+
+```
+service cassandra stop
+```
+
+2. Clear all files in the commitlog directory:
+
+```
+rm /data/cassandra/commitlog/*
+```
+
+3. Copy the snapshot data
+```
+mv /data/cassandra/data/occ/attr/snapshots/occ-migration-20160113/* ../../  
+mv /data/cassandra/data/occ/dellog/snapshots/occ-migration-20160113/* ../../  
+mv /data/cassandra/data/occ/distribution_outliers/snapshots/occ-migration-20160113/* ../../  
+mv /data/cassandra/data/occ/duplicates/snapshots/occ-migration-20160113/* ../../  
+mv /data/cassandra/data/occ/loc/snapshots/occ-migration-20160113/* ../../  
+mv /data/cassandra/data/occ/occ/snapshots/occ-migration-20160113/* ../../  
+mv /data/cassandra/data/occ/occ_duplicates/snapshots/occ-migration-20160113/* ../../  
+mv /data/cassandra/data/occ/occ_outliers/snapshots/occ-migration-20160113/* ../../  
+mv /data/cassandra/data/occ/outliers/snapshots/occ-migration-20160113/* ../../  
+mv /data/cassandra/data/occ/qa/snapshots/occ-migration-20160113/* ../../  
+mv /data/cassandra/data/occ/qid/snapshots/occ-migration-20160113/* ../../  
+mv /data/cassandra/data/occ/queryassert/snapshots/occ-migration-20160113/* ../../  
+mv /data/cassandra/data/occ/taxon/snapshots/occ-migration-20160113/* ../../  
+mv /data/cassandra/data/occ/upload/snapshots/occ-migration-20160113/* ../../
+
+```
+
+4. restart cassandra
+
+```
+service cassandra restart
+```
+
+5. Run nodetool repair.
+
+```
+sudo nodetool repair occ attr  dellog  distribution_outliers  duplicates  loc  occ  occ_duplicates  occ_outliers  outliers  qa  qid  queryassert  taxon  upload
+```
