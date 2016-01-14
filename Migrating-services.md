@@ -89,20 +89,20 @@ rm /data/cassandra/commitlog/*
 * Move the snapshot data
 
 ```
-mv /data/cassandra/data/occ/attr/snapshots/occ-migration-20160113/* ../../  
-mv /data/cassandra/data/occ/dellog/snapshots/occ-migration-20160113/* ../../  
-mv /data/cassandra/data/occ/distribution_outliers/snapshots/occ-migration-20160113/* ../../  
-mv /data/cassandra/data/occ/duplicates/snapshots/occ-migration-20160113/* ../../  
-mv /data/cassandra/data/occ/loc/snapshots/occ-migration-20160113/* ../../  
-mv /data/cassandra/data/occ/occ/snapshots/occ-migration-20160113/* ../../  
-mv /data/cassandra/data/occ/occ_duplicates/snapshots/occ-migration-20160113/* ../../  
-mv /data/cassandra/data/occ/occ_outliers/snapshots/occ-migration-20160113/* ../../  
-mv /data/cassandra/data/occ/outliers/snapshots/occ-migration-20160113/* ../../  
-mv /data/cassandra/data/occ/qa/snapshots/occ-migration-20160113/* ../../  
-mv /data/cassandra/data/occ/qid/snapshots/occ-migration-20160113/* ../../  
-mv /data/cassandra/data/occ/queryassert/snapshots/occ-migration-20160113/* ../../  
-mv /data/cassandra/data/occ/taxon/snapshots/occ-migration-20160113/* ../../  
-mv /data/cassandra/data/occ/upload/snapshots/occ-migration-20160113/* ../../
+mv /data/cassandra/data/occ/attr/snapshots/occ-migration-20160113  /data/cassandra/data/occ/attr/  
+mv /data/cassandra/data/occ/dellog/snapshots/occ-migration-20160113 /data/cassandra/data/occ/dellog/
+mv /data/cassandra/data/occ/distribution_outliers/snapshots/occ-migration-20160113 /data/cassandra/data/occ/distribution_outliers/
+mv /data/cassandra/data/occ/duplicates/snapshots/occ-migration-20160113 /data/cassandra/data/occ/duplicates/
+mv /data/cassandra/data/occ/loc/snapshots/occ-migration-20160113 /data/cassandra/data/occ/loc/ 
+mv /data/cassandra/data/occ/occ/snapshots/occ-migration-20160113 /data/cassandra/data/occ/occ/  
+mv /data/cassandra/data/occ/occ_duplicates/snapshots/occ-migration-20160113 /data/cassandra/data/occ/occ_duplicates/
+mv /data/cassandra/data/occ/occ_outliers/snapshots/occ-migration-20160113 /data/cassandra/data/occ/occ_outliers/ 
+mv /data/cassandra/data/occ/outliers/snapshots/occ-migration-20160113 /data/cassandra/data/occ/outliers/  
+mv /data/cassandra/data/occ/qa/snapshots/occ-migration-20160113 /data/cassandra/data/occ/qa/    
+mv /data/cassandra/data/occ/qid/snapshots/occ-migration-20160113 /data/cassandra/data/occ/qid/   
+mv /data/cassandra/data/occ/queryassert/snapshots/occ-migration-20160113 /data/cassandra/data/occ/queryassert/  
+mv /data/cassandra/data/occ/taxon/snapshots/occ-migration-20160113 /data/cassandra/data/occ/taxon/   
+mv /data/cassandra/data/occ/upload/snapshots/occ-migration-20160113 /data/cassandra/data/occ/upload/  
 
 ```
 
