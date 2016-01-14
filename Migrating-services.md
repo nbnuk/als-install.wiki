@@ -74,19 +74,20 @@ sudo tar zxvf occ-migration-20160113.tgz -C /
 
 To use this snapshot on the new machine follow these instructions:
 
-1. Shut down the cassandra:
+* Shut down the cassandra:
 
 ```
 service cassandra stop
 ```
 
-2. Clear all files in the commitlog directory:
+* Clear all files in the commitlog directory:
 
 ```
 rm /data/cassandra/commitlog/*
 ```
 
-3. Copy the snapshot data
+* Move the snapshot data
+
 ```
 mv /data/cassandra/data/occ/attr/snapshots/occ-migration-20160113/* ../../  
 mv /data/cassandra/data/occ/dellog/snapshots/occ-migration-20160113/* ../../  
@@ -105,13 +106,13 @@ mv /data/cassandra/data/occ/upload/snapshots/occ-migration-20160113/* ../../
 
 ```
 
-4. restart cassandra
+* Restart cassandra
 
 ```
 service cassandra restart
 ```
 
-5. Run nodetool repair.
+* Run nodetool repair.
 
 ```
 sudo nodetool repair occ attr  dellog  distribution_outliers  duplicates  loc  occ  occ_duplicates  occ_outliers  outliers  qa  qid  queryassert  taxon  upload
