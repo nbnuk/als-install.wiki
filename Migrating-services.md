@@ -124,13 +124,18 @@ sudo nodetool repair occ attr  dellog  distribution_outliers  duplicates  loc  o
 On the old machine:
 
 ```
-tar zcvf /data/backup/jenkins.tgz /var/lib/jenkins/*
+sudo service stop jenkins
+sudo tar zcvf /data/backup/jenkins.tgz /var/lib/jenkins/*
+sudo service start jenkins
 ```
 
 Copy this to the new machine and extract
 
 ```
+sudo service stop jenkins
+rm /var/lib/jenkins/*
 sudo tar zxvf jenkins.tgz -C /
 sudo chown -R jenkins:jenkins /var/lib/jenkins/
+sudo service start jenkins
 ```
 
