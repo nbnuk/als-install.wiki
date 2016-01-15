@@ -185,5 +185,4 @@ Copy to new machine and extract and set ownership:
 
 ```
 tar zxvf solr.tgz -C /
-
 ```
