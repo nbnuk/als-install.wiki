@@ -18,3 +18,8 @@ Copy to new machine and extract and set ownership:
 ```
 tar zxvf solr.tgz -C /
 ```
+
+Copy the solr.xml file to the new machine
+```
+scp /data/solr/solr.xml ubuntu@index.als.scot:/data/solr/solr.xml
+```
