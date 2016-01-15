@@ -16,6 +16,7 @@ sudo pg_dump -U images images -W -h localhost -f /data/images.sql
 ```
 
 To restore the database:
+
 ```
 psql -W -U images -d images -h localhost -f images.sql
 ```
@@ -50,6 +51,7 @@ This is installed using the biocache-backend.yml playbook. Note: the /etc/hosts 
 ```
 127.0.0.1      occurrence-db.als.scot    
 ```
+
 To install backend run the following:
 
 ```
@@ -61,10 +63,10 @@ ansible-playbook --private-key ~/.ssh/NBN -vvvv -u ubuntu -s -i dev/ansible-inve
 #### Occurrence DB
 
 * Create a snapshot of the cassandra database, copy to new server.
+
 ```
 sudo nodetool snapshot occ -t occ-migration-20160113
 sudo tar zcvf /data/occ-migration-20160113.tgz /data/cassandra/data/occ/*/snapshots/occ-migration-20160113
-
 ```
 
 * Extract the copy on the new machine.
@@ -103,8 +105,6 @@ mv /data/cassandra/data/occ/qid/occ-migration-20160113/* /data/cassandra/data/oc
 mv /data/cassandra/data/occ/queryassert/occ-migration-20160113/* /data/cassandra/data/occ/queryassert/  
 mv /data/cassandra/data/occ/taxon/occ-migration-20160113/* /data/cassandra/data/occ/taxon/   
 mv /data/cassandra/data/occ/upload/occ-migration-20160113/* /data/cassandra/data/occ/upload/  
-
-
 ```
 
 * Restart cassandra
