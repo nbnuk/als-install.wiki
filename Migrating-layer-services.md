@@ -11,12 +11,12 @@ ansible-playbook --private-key ~/.ssh/NBN -vvvv -u ubuntu -s -i dev/ansible-inve
 
 To backup the source image database, use the command:
 ```
-sudo pg_dump -U postgres layersdb -W -h localhost -f /data/layersdb.sql
+pg_dump -U postgres layersdb -W -h localhost -f /data/layersdb.sql
 ```
 
 To restore the database:
 ```
-psql -W -U postgres -d layersdb -h localhost -f layersdb.sql
+pg_restore -W -U postgres -h localhost -f layersdb.sql 
 ```
 
 Filesystem migration - includes geoserver configuration and shape/grid files.
